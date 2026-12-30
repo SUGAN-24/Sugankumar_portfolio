@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#050505" />
+  <radialGradient id="glowG" cx="0.25" cy="0.3" r="0.55">
+    <stop offset="0%" stop-color="#00E676" stop-opacity="0.22" />
+    <stop offset="100%" stop-color="#050505" stop-opacity="0" />
+  </radialGradient>
+  <radialGradient id="glowR" cx="0.82" cy="0.72" r="0.55">
+    <stop offset="0%" stop-color="#FF1744" stop-opacity="0.2" />
+    <stop offset="100%" stop-color="#050505" stop-opacity="0" />
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#glowG)" />
+  <rect width="1200" height="630" fill="url(#glowR)" />
+  <rect x="48" y="48" width="1104" height="534" rx="24" stroke="#164B32" stroke-width="2" />
+  <text x="96" y="160" fill="#00E676" font-family="monospace" font-size="20" letter-spacing="6">A SUGAN ORIGINAL</text>
+  <text x="96" y="275" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="74" letter-spacing="-1">SUGANKUMAR S</text>
+  <text x="96" y="340" fill="#A0A0A0" font-family="sans-serif" font-weight="500" font-size="32">Full-Stack Developer  |  Java Programmer</text>
+  <text x="96" y="430" fill="#FFFFFF" font-family="serif" font-style="italic" font-size="30">"Building Ideas Into Intelligent Digital Experiences."</text>
+  <rect x="96" y="485" width="210" height="44" rx="22" fill="#101010" stroke="#00E676" />
+  <text x="128" y="514" fill="#00E676" font-family="monospace" font-size="18">THE DEVELOPER</text>
+  <circle cx="1096" cy="100" r="8" fill="#FF1744" />
+</svg>

@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-serif-editorial: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #050505;
+  --bg-secondary: #101010;
+  --accent-emerald: #00e676;
+  --accent-neon: #39ff14;
+  --accent-crimson: #ff1744;
+  --accent-dark-red: #b71c1c;
+  --text-main: #ffffff;
+  --text-secondary: #a0a0a0;
+  --border-green: #164b32;
+  --border-red: #5c121f;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    overflow-x: clip;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #164b32 0%, #b71c1c 100%);
+    border-radius: 9999px;
+    border: 2px solid #050505;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00e676 0%, #ff1744 100%);
+  }
+}
+
+/* Glassmorphism cards: charcoal black with dark green & subtle dark red borders */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(16, 16, 16, 0.9) 0%, rgba(5, 5, 5, 0.95) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid #164b32;
+}
+
+.glass-panel-hover {
+  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(0, 230, 118, 0.65);
+  box-shadow: 0 0 36px -12px rgba(0, 230, 118, 0.28), 0 0 28px -16px rgba(255, 23, 68, 0.24);
+}
+
+.glass-panel-crimson-hover {
+  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glass-panel-crimson-hover:hover {
+  border-color: rgba(255, 23, 68, 0.65);
+  box-shadow: 0 0 36px -12px rgba(255, 23, 68, 0.32), 0 0 24px -16px rgba(0, 230, 118, 0.2);
+}
+
+/* Animated dual-tone green + crimson border for project cards */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-border-sheen {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.dual-accent-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(16, 16, 16, 0.94) 0%, rgba(5, 5, 5, 0.98) 100%);
+  border: 1px solid #164b32;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.dual-accent-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--border-angle),
+    rgba(0, 230, 118, 0.75) 0deg,
+    rgba(22, 75, 50, 0.25) 90deg,
+    rgba(255, 23, 68, 0.75) 180deg,
+    rgba(183, 28, 28, 0.25) 270deg,
+    rgba(0, 230, 118, 0.75) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.32;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  animation: rotate-border-sheen 7s linear infinite;
+}
+
+.dual-accent-card:hover::before {
+  opacity: 1;
+}
+
+.dual-accent-card:hover {
+  box-shadow: 0 0 38px -14px rgba(0, 230, 118, 0.28), 0 0 38px -14px rgba(255, 23, 68, 0.28);
+}
+
+/* Heading gradients */
+.heading-emerald-gradient {
+  background: linear-gradient(95deg, #ffffff 0%, #ffffff 46%, #00e676 80%, #39ff14 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heading-dual-gradient {
+  background: linear-gradient(95deg, #ffffff 0%, #00e676 58%, #ff1744 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hide custom cursor on touch/reduced motion */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor-layer {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .dual-accent-card::before {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
